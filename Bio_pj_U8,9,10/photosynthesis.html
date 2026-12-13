@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photosynthesis</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            color: #183d2a;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #dce8dc;
+            font-weight: bolder;
+            font-size: 20px;
+        }
+
+        header .left,
+        header .right {
+            text-decoration: none;
+        }
+
+        .introduction {
+            background: linear-gradient(140deg, #e0f2d9, #f3f6f3);
+            padding: 70px 20px 45px;
+            text-align: center;
+        }
+
+        .introduction h1 {
+            font-size: 55px;
+        }
+
+        .introduction p {
+            font-size: 18px;
+            color: #136b3a;
+        }
+
+        .main {
+            max-width: 1100px;
+            padding: 40px 20px;
+            margin: 0 auto;
+        }
+
+        .process {
+            margin-bottom: 25px;
+        }
+
+        .models {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .leaf {
+            border: 1px solid #e2f2df;
+            background-color: #e2f2df;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .leaf ul {
+            margin: 15px 0 0 20px;
+            text-align: left;
+        }
+
+        .leaf .leaf_model {
+            font-size: 120px;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        .description {
+            margin-top: 20px;
+        }
+
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input_card {
+            border: 1px solid #e2f2df;
+            background-color: #f5faf2;
+            border-radius: 15px;
+            padding: 25px;
+            flex: 1;
+        }
+
+        .input_card h3 {
+            margin-bottom: 12px;
+        }
+
+        @keyframes swing {
+            0%, 100% {
+                transform: rotate(-10deg);
+            }
+
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .introduction h1 {
+                font-size: 38px;
+            }
+
+            .models {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 15px 5%;
+                font-size: 16px;
+            }
+        }
+
+        .range_bar {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sliders_top {
+            border: 1px solid #dce8dc;
+            background-color: #f5faf2;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            gap: 20px;
+            color: #136b3a;
+        }
+
+        .slider_item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sunlight,
+        .water,
+        .carbon_dioxide {
+            writing-mode: vertical-lr;
+            direction: rtl;
+            height: 140px;
+            cursor: pointer;
+            accent-color: #2d7a47;
+        }
+
+        .output_section {
+            width: 100%;
+            background-color: #ebf5e7;
+            border: 1px solid #d9ead3;
+            border-radius: 14px;
+            padding: 22px 26px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .output_title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1b3826;
+        }
+
+        .rate_label {
+            font-size: 16px;
+            color: #4f6b58;
+        }
+
+        .progress_track {
+            width: 100%;
+            height: 11px;
+            background-color: #d3e3ce;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 4px 0;
+        }
+
+        .progress {
+            height: 100%;
+            width: 50%;
+            background-color: #2d7a47;
+            border-radius: 999px;
+            transition: width 0.15s ease;
+        }
+
+        .rate_note {
+            font-size: 15px;
+            color: #4f6b58;
+        }
+
+        .wordEQ {
+            grid-column: 1/ -1;
+            background-color: rgb(213, 243, 220);
+            text-align: center;
+            color: #1b3826;
+            width: 100%;
+            padding: 25px 55px;
+            border-radius: 15px;
+        }
+
+        .wordEQ h3 {
+            font-size: 23px;
+        }
+
+        .wordEQ p {
+            font-size: 18px;
+        }
+
+        .uses {
+            grid-column: 1 /-1;
+            display: flex;
+            gap: 50px;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .uses .oxygen, .uses .glucose {
+            border: 1px solid #d9ead3;
+            background-color: #d9ead3;
+            padding: 20px 40px;
+            border-radius: 15px;
+        }
+
+        .uses h4 {
+            font-size: larger;
+        }
+
+        .uses details.oxygen, .uses details.glucose {
+            flex: 1;
+            border: 1px solid #d9ead3;
+            background-color: #d9ead3;
+        }
+
+        .uses summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .uses summary::-webkit-details-marker {
+            display: none;
+        }
+
+       .uses summary::after {
+            content: "▾";
+            font-size: 28px;
+            line-height: 1;
+            margin-left: auto;
+            transition: transform 0.4s ease-in-out;
+        }
+        .uses details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .uses .dropdown_content {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #b9d6b0;
+        }
+
+        .uses ul {
+            margin-left: 20px;
+        }
+
+        .uses li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="left">Biology Project</a>
+        <a href="index.html" class="right">←Back to home</a>
+    </header>
+
+    <section class="introduction">
+        <p class="name">01 · Biology Project</p>
+        <h1>Photosynthesis</h1>
+        <p>Discover how plants use sunlight, water and carbon dioxide to make food.</p>
+    </section>
+
+    <section class="main">
+        <div class="process">
+            <h1>What's the process of photosynthesis?</h1>
+            <p>Photosynthesis is the energy-making process carried out by green plants using carbon dioxide, water and sunlight. Oxygen and glucose are released as products.</p>
+        </div>
+
+        <div class="models">
+            <div class="leaf">
+                <h3 class="leaf_model">🌿</h3>
+                <h3 class="description">Leaf</h3>
+                <ul>
+                    <li>Contain chloroplast where photosynthesis reaction takes place.</li>
+                    <li>Contain chlorophyll to absorb sunlight.</li>
+                    <li>Absorb carbon dioxide from the air.</li>
+                </ul>
+            </div>
+
+            <div class="inputs">
+                <div class="input_card">
+                    <h3>☀️ Sunlight</h3>
+                    <p>The chlorophyll in the chloroplast absorb light energy from the Sun.</p>
+                </div>
+
+                <div class="input_card">
+                    <h3>💧 Water</h3>
+                    <p>Water is absorbed by the roots and travel up to the leaves through tubes called xylems.</p>
+                </div>
+
+                <div class="input_card">
+                    <h3>CO₂ ✧ Carbon dioxide</h3>
+                    <p>Carbon dioxide from the air enters the leaf through tiny pores called stomata.</p>
+                </div>
+            </div>
+
+            <div class="wordEQ">
+                <h3>The summary word equation of photosynthesis</h3>
+                <p>Caron dioxide + Water ⟶ Glucose + Oxygen</p>
+                <p>The light energy from the sun is used in the reaction between carbon dioxide and water.</p>
+            </div>
+
+
+            <div class="range_bar">
+                <div class="sliders_top">
+                    <div class="slider_item">
+                        <p>Sunlight: <span id="sunlight_value">50%</span></p>
+                        <input type="range" min="0" max="100" value="50" class="sunlight" id="sunlight">
+                    </div>
+
+                    <div class="slider_item">
+                        <p>Water: <span id="water_value">50%</span></p>
+                        <input type="range" min="0" max="100" value="50" class="water" id="water">
+                    </div>
+
+                    <div class="slider_item">
+                        <p>Carbon Dioxide: <span id="carbon_dioxide_value">50%</span></p>
+                        <input type="range" min="0" max="100" value="50" class="carbon_dioxide" id="carbon_dioxide">
+                    </div>
+                </div>
+
+                <div class="output_section">
+                    <p class="output_title">Photosynthesis rate</p>
+                    <p class="rate_label"><span id="value">50%</span></p>
+                    <div class="progress_track">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <p class="rate_note" id="rate_note">One or more resources are low. This limits the rate of photosynthesis.</p>
+                </div>
+            </div>
+        </div>
+        <br><br>
+        <div class="extra_more">
+            <h2>More about Photosynthesis</h2>
+            <hr><br>
+            <h3>What are the products?</h3>
+            <p>As you did see in the summary equation above, the main products are glucose and oxygen.</p>
+            <br>
+            <h3>What happen to them?</h3>
+            <br>
+            <div class="uses">
+                <details class="oxygen">
+                    <summary>Oxygen</summary>
+                    <div class="dropdown_content">
+                        <ul>
+                            <li>Used by the plant's cells for aerobic respiration to get energy they need to survive.</li>
+                            <li>Excess oxygen is released back into the air by diffusing out through tiny pores called stomata.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="glucose">
+                    <summary>Glucose</summary>
+                    <div class="dropdown_content">
+                        <ul>
+                            <li>Used by the plant's cells for cellular respiration to get energy needed for other reactions in the cells.</li>
+                            <li>Converted into starch for storage and respiration at night when there is no sunlight and photosynthesis stops.</li>
+                            <li>Used to make other compounds like carbohydrates, proteins, lipids, and molecules like chlorophyll.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>  
+    </section>
+
+
+    <script>
+        const sunlight = document.getElementById("sunlight");
+        const water = document.getElementById("water");
+        const carbon_dioxide = document.getElementById("carbon_dioxide");
+        const sunlight_value = document.getElementById("sunlight_value");
+        const water_value = document.getElementById("water_value");
+        const carbon_dioxide_value = document.getElementById("carbon_dioxide_value");
+        const output_process = document.getElementById("progress");
+        const value_text = document.getElementById("value");
+        const rate_note = document.getElementById("rate_note");
+
+        function updateResult() {
+            sunlight_value.textContent = sunlight.value + "%";
+            water_value.textContent = water.value + "%";
+            carbon_dioxide_value.textContent = carbon_dioxide.value + "%";
+
+            const amount = Math.min(
+                Number(sunlight.value),
+                Number(water.value),
+                Number(carbon_dioxide.value)
+            );
+            output_process.style.width = amount + "%";
+            value_text.textContent = amount + "%";
+
+            if (amount < 100) {
+                rate_note.textContent = "When one or more sources are low, low amount of photosynthesis takes place.";
+            } else {
+                rate_note.textContent = "When all sources are perfect, photosynthesis happens at the maximum rate.";
+            }
+        }
+
+        sunlight.addEventListener("input", updateResult);
+        water.addEventListener("input", updateResult);
+        carbon_dioxide.addEventListener("input", updateResult);
+    </script>
+</body>
+</html>

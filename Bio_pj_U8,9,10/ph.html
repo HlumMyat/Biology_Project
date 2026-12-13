@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Photosynthesis | ScienceSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f8f3;
+            color: #183d2a;
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            border-bottom: 1px solid #dce8dc;
+        }
+
+        header a {
+            color: #276b43;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            font-size: 14px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px 45px;
+            background: linear-gradient(135deg, #e0f2d9, #f3f8f3);
+        }
+
+        .tag {
+            color: #438654;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: auto;
+            color: #55725e;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 55px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #58705f;
+            margin-bottom: 25px;
+        }
+
+        .model {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .leaf-box {
+            background: #e2f2df;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .leaf {
+            font-size: 120px;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .leaf-box p {
+            color: #487451;
+            font-size: 14px;
+        }
+
+        .process {
+            display: grid;
+            gap: 12px;
+        }
+
+        .step {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #dce8dc;
+        }
+
+        .step h3 {
+            color: #276b43;
+            margin-bottom: 5px;
+        }
+
+        .step p {
+            color: #58705f;
+            font-size: 14px;
+        }
+
+        .equation {
+            background: #17482d;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .equation h3 {
+            color: #b8e6a9;
+            margin-bottom: 10px;
+        }
+
+        .equation p {
+            font-size: 17px;
+        }
+
+        .experiment {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #dce8dc;
+        }
+
+        .control {
+            margin: 25px 0;
+        }
+
+        .control label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #31834d;
+            cursor: pointer;
+        }
+
+        .level {
+            color: #31834d;
+        }
+
+        .result {
+            background: #e8f5e5;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .result h3 {
+            margin-bottom: 10px;
+        }
+
+        .bar {
+            height: 15px;
+            background: #cbdcc9;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #31834d;
+            transition: width 0.4s;
+        }
+
+        .result p {
+            color: #42634a;
+        }
+
+        .quiz {
+            background: #e2f2df;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .quiz button {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 14px;
+            background: white;
+            color: #276b43;
+            border: 1px solid #b9d5b9;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .quiz button:hover {
+            background: #d0ebcb;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #65806b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .model {
+                grid-template-columns: 1fr;
+            }
+
+            .experiment {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">✦ ScienceSphere</a>
+        <a href="index.html" class="back">← Back to Home</a>
+    </header>
+
+    <section class="hero">
+        <p class="tag">EXHIBIT 01 · BIOLOGY</p>
+
+        <h1>Inside a Leaf</h1>
+
+        <p>
+            Discover how plants use sunlight, water,
+            and carbon dioxide to produce their own food.
+        </p>
+    </section>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+
+        <section>
+            <h2>What is photosynthesis?</h2>
+
+            <p class="description">
+                Photosynthesis is the process by which green
+                plants use light energy to make glucose from
+                carbon dioxide and water. Oxygen is released
+                as a by-product.
+            </p>
+
+            <div class="model">
+
+                <div class="leaf-box">
+                    <div class="leaf">🌿</div>
+                    <p>A green leaf captures light energy.</p>
+                </div>
+
+                <div class="process">
+
+                    <div class="step">
+                        <h3>☀️ Sunlight</h3>
+                        <p>
+                            Provides the energy needed
+                            for photosynthesis.
+                        </p>
+                    </div>
+
+                    <div class="step">
+                        <h3>💧 Water</h3>
+                        <p>
+                            Absorbed by the roots and
+                            transported to the leaves.
+                        </p>
+                    </div>
+
+                    <div class="step">
+                        <h3>🌬️ Carbon dioxide</h3>
+                        <p>
+                            Enters the leaf through
+                            tiny openings called stomata.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="equation">
+                <h3>The photosynthesis equation</h3>
+
+                <p>
+                    Carbon dioxide + Water
+                    → Glucose + Oxygen
+                </p>
+
+                <p>
+                    <small>
+                        Light energy is required.
+                    </small>
+                </p>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE EXPERIMENT -->
+
+        <section>
+            <h2>Interactive experiment</h2>
+
+            <p class="description">
+                What happens when a plant receives different
+                amounts of sunlight, water, and carbon dioxide?
+                Adjust the conditions and observe the result.
+            </p>
+
+            <div class="experiment">
+
+                <div class="control">
+                    <label for="light">
+                        Sunlight
+                        <span class="level" id="lightValue">
+                            Medium
+                        </span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="light"
+                        min="1"
+                        max="3"
+                        value="2"
+                    >
+                </div>
+
+                <div class="control">
+                    <label for="water">
+                        Water
+                        <span class="level" id="waterValue">
+                            Medium
+                        </span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="water"
+                        min="1"
+                        max="3"
+                        value="2"
+                    >
+                </div>
+
+                <div class="control">
+                    <label for="co2">
+                        Carbon dioxide
+                        <span class="level" id="co2Value">
+                            Medium
+                        </span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="co2"
+                        min="1"
+                        max="3"
+                        value="2"
+                    >
+                </div>
+
+                <div class="result">
+                    <h3>Photosynthesis rate</h3>
+
+                    <p id="rateText">
+                        Moderate rate
+                    </p>
+
+                    <div class="bar">
+                        <div class="bar-fill" id="barFill"></div>
+                    </div>
+
+                    <p id="explanation">
+                        The plant has a moderate amount of
+                        the resources needed for photosynthesis.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+
+        <section>
+            <h2>Test your knowledge</h2>
+
+            <div class="quiz">
+
+                <h3>
+                    Which gas do plants absorb
+                    from the atmosphere during photosynthesis?
+                </h3>
+
+                <button onclick="checkAnswer(false)">
+                    A. Oxygen
+                </button>
+
+                <button onclick="checkAnswer(true)">
+                    B. Carbon dioxide
+                </button>
+
+                <button onclick="checkAnswer(false)">
+                    C. Nitrogen
+                </button>
+
+                <p id="feedback"></p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        ScienceSphere · Explore the science of our world
+    </footer>
+
+    <script>
+        const light = document.getElementById("light");
+        const water = document.getElementById("water");
+        const co2 = document.getElementById("co2");
+
+        const lightValue = document.getElementById("lightValue");
+        const waterValue = document.getElementById("waterValue");
+        const co2Value = document.getElementById("co2Value");
+
+        const rateText = document.getElementById("rateText");
+        const explanation = document.getElementById("explanation");
+        const barFill = document.getElementById("barFill");
+
+        const levels = ["Low", "Medium", "High"];
+
+        function updateModel() {
+            const l = Number(light.value);
+            const w = Number(water.value);
+            const c = Number(co2.value);
+
+            lightValue.textContent = levels[l - 1];
+            waterValue.textContent = levels[w - 1];
+            co2Value.textContent = levels[c - 1];
+
+            // Simplified model: the least available
+            // resource limits the photosynthesis rate.
+            const rate = Math.min(l, w, c);
+
+            const messages = {
+                1: "One or more resources are low. This limits the rate of photosynthesis.",
+                2: "The plant has a moderate amount of the resources needed for photosynthesis.",
+                3: "All three resources are high. The model predicts a high photosynthesis rate."
+            };
+
+            const descriptions = {
+                1: "Low rate",
+                2: "Moderate rate",
+                3: "High rate"
+            };
+
+            rateText.textContent = descriptions[rate];
+
+            explanation.textContent = messages[rate];
+
+            barFill.style.width = (rate / 3 * 100) + "%";
+        }
+
+        light.addEventListener("input", updateModel);
+        water.addEventListener("input", updateModel);
+        co2.addEventListener("input", updateModel);
+
+        function checkAnswer(correct) {
+            const feedback = document.getElementById("feedback");
+
+            if (correct) {
+                feedback.textContent =
+                    "Correct! Plants absorb carbon dioxide during photosynthesis.";
+                feedback.style.color = "#276b43";
+            } else {
+                feedback.textContent =
+                    "Not quite! Try again. Think about the gas plants use to make glucose.";
+                feedback.style.color = "#b45309";
+            }
+        }
+
+        updateModel();
+    </script>
+
+</body>
+</html>

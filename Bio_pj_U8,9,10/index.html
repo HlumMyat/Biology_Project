@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects for Unit 8, 9, & 12</title>
+    <style>
+
+
+.intro {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.intro h1 {
+    font-size: 42px;
+    color: #003077;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #60758b;
+    font-size: 16px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 30px 6%;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #00000020;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h2 {
+    color: #003077;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #60758b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card a {
+    display: inline-block;
+    background-color: #003077;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.card a:hover {
+    background-color: #0d7b91;
+}
+
+@media (max-width: 800px) {
+    .projects {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+<body>
+    
+<main>
+    <section class="intro">
+        <h1>Biology Project: Unit 8, 9 & 12</h1>
+        <p>
+            Hlum Myat Paing 
+            <br>
+            Secondary-2DO 0626
+        </p>
+    </section>
+
+    <section class="projects">
+
+        <div class="card">
+            <img src="img/homePlant.jpg" alt="Green plant">
+
+            <div class="card-content">
+                <h2>Photosynthesis</h2>
+
+                <p>
+                    Discover how plants use sunlight, water and carbon dioxide to make food. 🪴
+                </p>
+
+                <a href="photosynthesis.html">
+                    Learn More →
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img/ClimateHome" alt="Earth">
+
+            <div class="card-content">
+                <h2>The 6 Climate Zones</h2>
+
+                <p>
+                    Earth is divided into six main climate zones, each defined by the typical weather patterns of that region
+                </p>
+
+                <a href="climatezones.html">
+                    Learn More →
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img/CarbonHome.png" alt="Forest">
+
+            <div class="card-content">
+                <h2>The Carbon Cycle</h2>
+
+                <p>
+                    The carbon cycle is the movement of carbon between living things and the non-living environment.
+                </p>
+
+                <a href="carboncycle.html">
+                    Learn More →
+                </a>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+</body>
+</html>

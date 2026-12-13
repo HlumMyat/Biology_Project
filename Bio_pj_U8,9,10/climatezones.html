@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Climate Zones</title>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            color: #183d2a;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #dce8dc;
+            font-weight: bolder;
+            font-size: 20px;
+        }
+
+        header .left,
+        header .right {
+            text-decoration: none;
+        }
+
+        .introduction {
+            background: linear-gradient(140deg, #e0f2d9, #f3f6f3);
+            padding: 70px 20px 45px;
+            text-align: center;
+        }
+
+        .introduction h1 {
+            font-size: 55px;
+        }
+
+        .introduction p {
+            font-size: 18px;
+            color: #136b3a;
+        }
+
+        .map {
+            padding: 40px 13%;
+        }
+
+        .map_container {
+            position: relative;
+            max-width: 800px;
+            margin: 25px auto;
+        }
+
+        .map_container img {
+            width: 100%;
+            display: block;
+        }
+
+        .map_click_layer {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+        }
+
+        .zone_choose {
+            padding: 0 13%;
+        }
+
+        .key {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .key p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .key span {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .polar_symbol {
+            background: #8ce0fa;
+        }
+
+        .temperate_symbol {
+            background: #7cc804;
+        }
+
+        .arid_symbol {
+            background: #fe9402;
+        }
+
+        .tropical_symbol {
+            background: #f9ec00;
+        }
+
+        .mediterranean_symbol {
+            background: #f25657;
+        }
+
+        .continental_symbol {
+            background: #359ece;
+        }
+
+        .test_page {
+            padding: 40px 13%;
+        }
+
+        .back_button {
+            padding: 8px 18px;
+            background: #e0f2d9;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .back_button:hover {
+            background: #c9e5c0;
+        }
+
+        .test_page h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .text_data {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            border: 1px solid #e0f2d9;
+            padding: 20px;
+            padding-left: 40px;
+            border-radius: 15px;
+            background-color: #e0f2d9;
+            font-size: 18px;
+        }
+
+        .text_data .first_col {
+            flex: 1;
+        }
+
+        .text_data .second_col {
+            flex: 1;
+            text-align: center;
+        }
+
+        .text_data .second_col img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 2px -2px 2px #90e2b5,
+                        -2px 2px 2px #90e2b5;
+        }
+
+        .more_info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .info_data {
+            border: 1px solid #dce8dc;
+            background-color: #dce8dc;
+            padding: 10px;
+            padding-left: 20px;
+            border-radius: 5%;
+        }
+
+        .info_data img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .info_data h5 {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .info_data p,
+        .info_data li {
+            font-size: 17px;
+        }
+
+        .info_data ul {
+            padding-left: 20px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 700px) {
+
+            .introduction h1 {
+                font-size: 38px;
+            }
+
+            .map,
+            .test_page {
+                padding: 30px 6%;
+            }
+
+            .zone_choose {
+                padding: 0 6%;
+            }
+
+            .key {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .text_data {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .text_data .second_col img {
+                max-width: 100%;
+            }
+
+            .more_info {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="left">Biology Project</a>
+        <a href="index.html" class="right">←Back to home</a>
+    </header>
+
+    <section class="introduction">
+        <p class="name">02 · Biology Project</p>
+        <h1>The Six Climate Zones</h1>
+        <p>Earth is divided into six main climate zones, each defined by the typical weather patterns of that region.</p>
+    </section>
+
+    <section class="main">
+
+        <!-- MAP AND KEY -->
+
+        <div id="keys_page">
+
+            <div class="map">
+
+                <h2>Explore the six climate zones below:</h2>
+
+                <div class="map_container">
+
+                    <img src="img/sixclimatezones.png"
+                         alt="World Map: Six Climate Zones">
+
+                    <div class="map_click_layer"
+                         id="map_click_layer"></div>
+
+                </div>
+
+            </div>
+
+            <div class="zone_choose">
+
+                <h4>Climate Zone Key</h4>
+
+                <div class="key">
+
+                    <p><span class="polar_symbol"></span> Polar</p>
+
+                    <p><span class="temperate_symbol"></span> Temperate</p>
+
+                    <p><span class="arid_symbol"></span> Arid</p>
+
+                    <p><span class="tropical_symbol"></span> Tropical</p>
+
+                    <p><span class="mediterranean_symbol"></span> Mediterranean</p>
+
+                    <p><span class="continental_symbol"></span> Continental</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLIMATE ZONE INFORMATION PAGE -->
+
+        <div class="test_page" id="test_page" hidden>
+
+            <button class="back_button" id="back_button">
+                ← Back to Keys
+            </button>
+
+            <h2 id="test_title"></h2>
+
+            <div id="test_content"></div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        const keysPage = document.getElementById("keys_page");
+
+        const testPage = document.getElementById("test_page");
+
+        const testTitle = document.getElementById("test_title");
+
+        const testContent = document.getElementById("test_content");
+
+
+
+        const zones = {
+
+            polar: "Polar Climate",
+
+            temperate: "Temperate Climate",
+
+            arid: "Arid Climate",
+
+            tropical: "Tropical Climate",
+
+            mediterranean: "Mediterranean Climate",
+
+            continental: "Continental Climate"
+
+        };
+
+
+
+        const zoneData = {
+
+            polar: {
+
+                facts: [
+                    "Extremely long, very cold winters and short, cold summers",
+                    "About 20% of Earth's area",
+                    "Average temperatures are usually below 10°C"
+                ],
+
+                countries: "Russia, Canada, United States (Alaska), Denmark (Greenland), Norway, Finland, Sweden and Iceland",
+
+                mainImage: "img/polar_related.jpg",
+
+                vegetationImage: "img/polar_related2",
+
+                vegetation: [
+                    "Low-growing and hardy plants survive freezing temperatures, permafrost and short growing seasons.",
+                    "Mosses, lichens, grasses, dwarf shrubs and fast-blooming wildflowers grow in this zone."
+                ],
+
+                wildlifeImage: "img/polar_related2.jpg",
+
+                wildlife: [
+                    "Animals survive extreme cold with adaptations such as thick fur, blubber and insulating feathers.",
+                    "Examples include Arctic foxes, polar bears, leopard seals, blue whales and penguins."
+                ]
+
+            },
+
+
+            temperate: {
+
+                facts: [
+                    "Mild summers and cool winters,",
+                    "Rainfall occurs throughout the year in many regions",
+                    "Temperatures are generally moderate compared to tropical and polar regions"
+                ],
+
+                countries: "United Kingdom, France, Germany, Japan, New Zealand and parts of the United States",
+
+                mainImage: "img/temperate_related.jpg",
+
+                vegetationImage: "img/temperate_related2.jpg",
+
+                vegetation: [
+                    "A variety of plants grow because of moderate temperatures and sufficient rainfall.",
+                    "Deciduous trees, such as oak and maple, as well as grasses, shrubs and evergreen trees are common."
+                ],
+
+                wildlifeImage: "img/temperate_related3.jpg",
+
+                wildlife: [
+                    "Animals adapt to seasonal changes by storing food, migrating or hibernating.",
+                    "Examples include deer, foxes, squirrels, bears, rabbits and many species of birds."
+                ]
+
+            },
+
+
+            arid: {
+
+                facts: [
+                    " very dry, very little rain",
+                    "Hot days and often cold nights, especially in deserts",
+                    "Dry conditions and high evaporation rates"
+                ],
+
+                countries: "Egypt, Saudi Arabia, United Arab Emirates, Australia, Namibia and parts of Mexico",
+
+                mainImage: "img/arid_related.jpg",
+
+                vegetationImage: "img/arid_related2.jpg",
+
+                vegetation: [
+                    "Plants have special adaptations to conserve water and survive in dry conditions.",
+                    "Cacti, succulents, thorny shrubs and drought-resistant grasses are common."
+                ],
+
+                wildlifeImage: "img/arid_related3.jpg",
+
+                wildlife: [
+                    "Animals are adapted to limited water supplies and extreme temperatures.",
+                    "Examples include camels, fennec foxes, lizards, snakes and scorpions."
+                ]
+
+            },
+
+
+            tropical: {
+
+                facts: [
+                    " hot and humid, lots of rainfall",
+                    "High rainfall in many regions, especially near the equator",
+                    "Many areas experience wet and dry seasons"
+                ],
+
+                countries: "Brazil, Indonesia, Malaysia, Thailand, Democratic Republic of the Congo and Singapore",
+
+                mainImage: "img/tropical_related.jfif",
+
+                vegetationImage: "img/tropical_related2.jpg",
+
+                vegetation: [
+                    "Warm temperatures and abundant rainfall support dense and diverse plant life.",
+                    "Tropical rainforests contain tall trees, palms, vines, ferns and many other plants."
+                ],
+
+                wildlifeImage: "img/tropical_related3.jpg",
+
+                wildlife: [
+                    "The warm and humid environment supports a great variety of animal species.",
+                    "Examples include monkeys, jaguars, elephants, toucans, snakes and colourful frogs."
+                ]
+
+            },
+
+
+            mediterranean: {
+
+                facts: [
+                    " hot dry summers, cool, wet winters",
+                    "Most rainfall occurs during the cooler months",
+                    "Long periods of sunshine during the summer"
+                ],
+
+                countries: "Spain, Italy, Greece, Turkey, Morocco, Chile and parts of Australia",
+
+                mainImage: "img/mediterranean_related.jfif",
+
+                vegetationImage: "img/mediterranean_related2.jfif",
+
+                vegetation: [
+                    "Plants are adapted to survive long, dry summers and limited water supplies.",
+                    "Olive trees, evergreen shrubs, cork oaks and aromatic herbs such as rosemary are common."
+                ],
+
+                wildlifeImage: "img/mediterranean_related3.jpg",
+
+                wildlife: [
+                    "Animals are adapted to warm summers and seasonal changes in water availability.",
+                    "Examples include wild boars, foxes, rabbits, lizards and eagles."
+                ]
+
+            },
+
+            continental: {
+
+                facts: [
+                    " short, hot summers and long, cold winters",
+                    "Large differences in temperature between summer and winter",
+                    "Rainfall often occurs during summer, while winter precipitation may fall as snow"
+                ],
+
+                countries: "Russia, Canada, Poland, Belarus, Mongolia and parts of the United States",
+
+                mainImage: "img/continental_related.jfif",
+
+                vegetationImage: "img/continental_related1.jfif",
+
+                vegetation: [
+                    "Plants must survive large seasonal temperature changes and cold winters.",
+                    "Coniferous forests, mixed forests, grasses and seasonal flowering plants are common."
+                ],
+
+                wildlifeImage: "img/continental_related2.jfif",
+
+                wildlife: [
+                    "Many animals grow thick winter coats, store food or migrate to survive cold conditions.",
+                    "Examples include moose, wolves, brown bears, lynx and squirrels."
+                ]
+
+            }
+
+        };
+
+
+        // MAP COLOURS
+
+        const zoneColors = [
+
+            { color: [140, 224, 250], zone: "polar" },
+
+            { color: [53, 158, 206], zone: "continental" },
+
+            { color: [124, 200, 4], zone: "temperate" },
+
+            { color: [254, 148, 2], zone: "arid" },
+
+            { color: [249, 236, 0], zone: "tropical" },
+
+            { color: [242, 86, 87], zone: "mediterranean" }
+
+        ];
+
+
+        const mapImage = document.querySelector(".map_container img");
+
+        const clickLayer = document.getElementById("map_click_layer");
+
+
+        const canvas = document.createElement("canvas");
+
+        const ctx = canvas.getContext("2d");
+
+
+        let mapReady = false;
+
+
+        // PREPARE MAP IMAGE
+
+        function prepareMap() {
+
+            canvas.width = mapImage.naturalWidth;
+
+            canvas.height = mapImage.naturalHeight;
+
+            ctx.drawImage(mapImage, 0, 0);
+
+            mapReady = true;
+
+        }
+
+
+        if (mapImage.complete && mapImage.naturalWidth > 0) {
+
+            prepareMap();
+
+        } else {
+
+            mapImage.addEventListener("load", prepareMap);
+
+        }
+
+
+        // FIND CLIMATE ZONE FROM MAP COLOUR
+
+        function findZone(x, y) {
+
+            const radius = 12;
+
+            for (let r = 0; r <= radius; r++) {
+
+                for (let dx = -r; dx <= r; dx++) {
+
+                    for (let dy = -r; dy <= r; dy++) {
+
+                        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) {
+
+                            continue;
+
+                        }
+
+                        const px = Math.round(x + dx);
+
+                        const py = Math.round(y + dy);
+
+
+                        if (
+
+                            px < 0 || py < 0 ||
+
+                            px >= canvas.width || py >= canvas.height
+
+                        ) {
+
+                            continue;
+
+                        }
+
+
+                        const pixel = ctx.getImageData(px, py, 1, 1).data;
+
+
+                        for (const item of zoneColors) {
+
+                            const redDifference = Math.abs(pixel[0] - item.color[0]);
+
+                            const greenDifference = Math.abs(pixel[1] - item.color[1]);
+
+                            const blueDifference = Math.abs(pixel[2] - item.color[2]);
+
+
+                            if (
+
+                                redDifference < 25 &&
+
+                                greenDifference < 25 &&
+
+                                blueDifference < 25
+
+                            ) {
+
+                                return item.zone;
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+        // OPEN SELECTED CLIMATE ZONE
+
+        function openZone(selectedZone) {
+
+            keysPage.hidden = true;
+
+            testPage.hidden = false;
+
+
+            const data = zoneData[selectedZone];
+
+
+            testTitle.textContent = zones[selectedZone];
+
+
+            testContent.innerHTML = `
+
+                <div class="text_data">
+
+                    <div class="first_col">
+
+                        <ul>
+
+                            ${data.facts.map(fact => `<li>${fact}</li>`).join("")}
+
+                        </ul>
+
+                        <br>
+
+                        <h5>Example Countries:</h5>
+
+                        <p>${data.countries}</p>
+
+                    </div>
+
+
+                    <div class="second_col">
+
+                        <img src="${data.mainImage}"
+                             alt="${zones[selectedZone]}">
+
+                    </div>
+
+                </div>
+
+
+                <div class="more_info">
+
+
+                    <!-- VEGETATION -->
+
+                    <div class="info_data">
+
+                        <img src="${data.vegetationImage}"
+                             alt="Vegetation">
+
+                        <h5>Vegetation</h5>
+
+                        <ul>
+
+                            ${data.vegetation.map(item => `<li>${item}</li>`).join("")}
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- WILDLIFE -->
+
+                    <div class="info_data">
+
+                        <img src="${data.wildlifeImage}"
+                             alt="Wildlife">
+
+                        <h5>Wildlife</h5>
+
+                        <ul>
+
+                            ${data.wildlife.map(item => `<li>${item}</li>`).join("")}
+
+                        </ul>
+
+                    </div>
+
+
+                </div>
+
+            `;
+
+        }
+
+
+        // CLICK ON MAP
+
+        clickLayer.addEventListener("click", function(event) {
+
+            if (!mapReady) {
+
+                return;
+
+            }
+
+
+            const rect = mapImage.getBoundingClientRect();
+
+
+            const x = (event.clientX - rect.left) / rect.width * canvas.width;
+
+            const y = (event.clientY - rect.top) / rect.height * canvas.height;
+
+
+            const selectedZone = findZone(x, y);
+
+
+            if (selectedZone) {
+
+                openZone(selectedZone);
+
+            }
+
+        });
+
+
+        // BACK BUTTON
+
+        const backButton = document.getElementById("back_button");
+
+
+        backButton.addEventListener("click", () => {
+
+            testPage.hidden = true;
+
+            keysPage.hidden = false;
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>

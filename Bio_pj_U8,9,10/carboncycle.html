@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Cycle</title>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            color: #183d2a;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #dce8dc;
+            font-weight: bolder;
+            font-size: 20px;
+        }
+
+        header .left,
+        header .right {
+            text-decoration: none;
+        }
+
+        .introduction {
+            background: linear-gradient(140deg, #e0f2d9, #f3f6f3);
+            padding: 70px 20px 45px;
+            text-align: center;
+        }
+
+        .introduction h1 {
+            font-size: 55px;
+        }
+
+        .introduction p {
+            font-size: 18px;
+            color: #136b3a;
+        }
+
+        .main {
+            padding: 30px 8%;
+        }
+
+        .main_pic {
+            max-height: 500px;
+            max-width: 100%;
+            width: auto;
+            display: block;
+            margin: 0 auto 40px;
+        }
+
+        .text_content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .process {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+            border:1px solid #e0f2d9;
+            background-color: #e0f2d9;
+            padding: 10px;
+            border-radius: 15px;
+            min-height: 280px;
+        }
+
+        .process img {
+            width: 45%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .process_text {
+            width: 45%;
+        }
+
+        .process_text h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .process_text p {
+            font-size: 18px;
+        }
+
+        @media (max-width: 650px) {
+            .process {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .process img,
+            .process_text {
+                width: 100%;
+            }
+
+            .introduction h1 {
+                font-size: 40px;
+            }
+        }
+
+        .learn_more {
+            display: inline-block;
+            padding: 3px 10px;
+            border: 1px solid #136b3a;
+            background-color: #136b3a;
+            color: #dce8dc;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="left">Biology Project</a>
+        <a href="index.html" class="right">←Back to home</a>
+    </header>
+
+    <section class="introduction">
+        <p class="name">03 · Biology Project</p>
+        <h1>Carbon Cycle</h1>
+        <p>The carbon cycle is the movement of carbon element betweeen living things and non-living environment.</p>
+    </section>
+
+
+
+    <section class="main">
+
+        <img src="img/carbon_cycle.jpg"
+             alt="Diagram of Carbon Cycle"
+             class="main_pic">
+        <p>The carbon cycle is a series of processes that move carbon between living organisms and the physcial environment around them. This process returns carbon dioxide from organisms to the atmosphere, to be taken up and used again in photosynthesis. It also invovles several proceseses - carbon is taken into living things by photosynthesis process, then it passes through feeding and eventually return to the atmosphere through respiration, decomposition and combustion.</p>
+
+        <br>
+        <hr>
+        <br>
+        <div class="text_content">
+
+            <div class="process">
+                <div class="process_text">
+                    <h2>1. Respiration</h2>
+                    <p>Respiration is a process which takes place in all living organisms. Glucose molecules are broken down using oxygen, producing carbon dioxide and water. This process release energy need for other reactions in every cells of all living things</p>
+                </div>
+
+                <img src="img/carbon_cycleRes.jpg" alt="Respiration">
+            </div>
+
+            <div class="process">
+                <img src="img/carbon_cyclePHO.jpg" alt="Photosynthesis">
+
+                <div class="process_text">
+                    <h2>2. Photosynthesis</h2>
+                    <p>Photosynthesis in short is an energy-making process which takes place in green pigments called chloroplast in plant leaves</p>
+                    <a href="photosynthesis.html" class="learn_more">Learn More</a>
+                </div>
+            </div>
+
+
+            <div class="process">
+                <div class="process_text">
+                    <h2>3. Feeding</h2>
+                    <p>Plants make their own food while other animals feed on plants or other animals. They, animals, take in the biomass of plants, break it down and build it back up into animal biomass. In this process, carbon is passed from one organism to another, releasing some carbon into the environment through respiration at the same time.</p>
+                </div>
+
+                <img src="img/carbon_cycleFeed.jpg" alt="Feeding">
+            </div>
+
+ 
+            <div class="process">
+                <img src="img/carbon_cycleDecom.jpg" alt="Decomposition">
+
+                <div class="process_text">
+                    <h2>4. Decomposition</h2>
+                    <p>Decomposition is a process carried out by the decomposers. Decomposers are microorganisms such as bacteria and fungi ,which feed on the waste material produced by animals the dead leaves, and dead bodies of animals. When they break them down, carbon is released back into the atmosphere.</p>
+                </div>
+            </div>
+
+            <div class="process">
+                <div class="process_text">
+                    <h2>5. Combustion</h2>
+                    <p>Substances burn when they react with oxygen from the air. In combustion or burning processes, the energy transfered heats and lights to the surrounding. As more and more carbon compounds such as fuels are burned, they relase back carbon dioxide and water into the atmosphere.</p>
+                </div>
+
+                <img src="img/carbon_cycleCombust.jpg" alt="Combustion">
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
